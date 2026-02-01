@@ -5,7 +5,7 @@ import baseball.model.GameResult;
 public class OutputView {
 	private static final String STRIKE_SUFFIX = "스트라이크";
 	private static final String BALL_SUFFIX = "볼";
-	private static final String NOTING_MESSAGE = "낫싱";
+	private static final String NOTHING_MESSAGE = "낫싱";
 
 	public static void printGameResult(GameResult result) {
 		int strikes = result.getStrikes();
@@ -16,8 +16,8 @@ public class OutputView {
 			return;
 		}
 
-		if (result.isNoting()) {
-			System.out.println(NOTING_MESSAGE);
+		if (result.isNothing()) {
+			System.out.println(NOTHING_MESSAGE);
 			return;
 		}
 

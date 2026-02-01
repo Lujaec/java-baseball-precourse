@@ -13,7 +13,7 @@ public class GameResult {
 		return strikes == 3;
 	}
 
-	public boolean isNoting() {
+	public boolean isNothing() {
 		return strikes == 0 && balls == 0;
 	}
 
