@@ -8,20 +8,29 @@ public class OutputView {
 	private static final String NOTHING_MESSAGE = "낫싱";
 
 	public static void printGameResult(GameResult result) {
-		int strikes = result.getStrikes();
-		int balls = result.getBalls();
-
-		if (result.isThreeStrikes()) {
+		if (isGameFinished(result)) {
 			printEndMessage();
 			return;
 		}
 
-		if (result.isNothing()) {
+		if (isNothingResult(result)) {
 			System.out.println(NOTHING_MESSAGE);
 			return;
 		}
 
-		printStrikeAndBallMessage(strikes, balls);
+		printNormalResult(result);
+	}
+
+	private static boolean isGameFinished(GameResult result) {
+		return result.isThreeStrikes();
+	}
+
+	private static boolean isNothingResult(GameResult result) {
+		return result.isNothing();
+	}
+
+	private static void printNormalResult(GameResult result) {
+		printStrikeAndBallMessage(result.getStrikes(), result.getBalls());
 	}
 
 	private static void printStrikeAndBallMessage(int strikes, int balls) {
